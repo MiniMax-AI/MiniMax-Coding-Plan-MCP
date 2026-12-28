@@ -54,7 +54,7 @@ def generate_config(api_key: str | None = None):
 
                 "env": {
                     "MINIMAX_API_KEY": final_api_key,
-                    "MINIMAX_API_HOST": "https://api.minimax.chat"
+                    "MINIMAX_API_HOST": os.getenv("MINIMAX_API_HOST") or "https://api.minimax.chat"
                 },
             }
         }
