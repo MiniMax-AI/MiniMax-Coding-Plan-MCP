@@ -170,8 +170,7 @@ def understand_image(
 
 
 def main():
-    print("Starting Minimax MCP server")
-    """Run the Minimax MCP server"""
+    """Run the MiniMax MCP server with stdout reserved for protocol messages."""
     mcp.run()
 
 
