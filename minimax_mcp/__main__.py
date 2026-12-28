@@ -94,6 +94,16 @@ if __name__ == "__main__":
             sys.exit(1)
 
         claude_path.mkdir(parents=True, exist_ok=True)
-        print("Writing config to", claude_path / "claude_desktop_config.json")
-        with open(claude_path / "claude_desktop_config.json", "w") as f:
-            json.dump(config, f, indent=2)
+        target = claude_path / "claude_desktop_config.json"
+        if target.exists():
+            try:
+                existing = json.loads(target.read_text(encoding="utf-8-sig"))
+            except ValueError:
+                sys.exit("Cannot update invalid JSON in the existing configuration.")
+            if not isinstance(existing, dict) or not isinstance(existing.get("mcpServers", {}), dict):
+                sys.exit("Expected a configuration object with an mcpServers object.")
+            existing.setdefault("mcpServers", {}).update(config["mcpServers"])
+            config = existing
+
+        print("Writing config to", target)
+        target.write_text(json.dumps(config, indent=2), encoding="utf-8")
