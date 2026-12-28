@@ -28,6 +28,18 @@ def test_server_uses_mcp_v2_public_api():
     assert isinstance(server.mcp, MCPServer)
 
 
+def test_main_leaves_stdout_to_the_stdio_transport(monkeypatch, capsys):
+    server = _server_module()
+    calls = []
+    monkeypatch.setattr(server.mcp, "run", lambda: calls.append(True))
+    capsys.readouterr()
+
+    server.main()
+
+    assert calls == [True]
+    assert capsys.readouterr().out == ""
+
+
 def test_modern_client_lists_expected_tools_without_api_calls():
     async def run_test():
         server = _server_module()
